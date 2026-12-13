@@ -4,6 +4,10 @@
   "outputDirectory": "dist/client",
   "rewrites": [
     {
+      "source": "/api/ping",
+      "destination": "/api/ping"
+    },
+    {
       "source": "/api/:path*",
       "destination": "/api"
     }
