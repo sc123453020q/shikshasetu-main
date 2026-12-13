@@ -1,4 +1,4 @@
-import { applyEvent, localDate } from '/domain/workflow.mjs';
+import { applyEvent, localDate } from './domain/workflow.mjs';
 
 const classroomEvents = new Set(['assess', 'confirm', 'group', 'schedule', 'groupSchedule', 'complete', 'miss', 'reassess', 'attendance', 'logTime']);
 const cacheLifetime = 12 * 60 * 60 * 1000;

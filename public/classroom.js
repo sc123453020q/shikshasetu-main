@@ -1,5 +1,5 @@
 // Classroom views use the same authenticated mutations as the offline outbox.
-import {eligibleForEscalation} from '/domain/workflow.mjs';
+import {eligibleForEscalation} from './domain/workflow.mjs';
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const today = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date());
 const opt = (v, s, selected=false) => `<option value="${e(v)}"${selected?' selected':''}>${e(s)}</option>`;

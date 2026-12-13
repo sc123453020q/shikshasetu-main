@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/client"
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    {"source":"/api/login","destination":"/api/index"},
+    {"source":"/api/logout","destination":"/api/index"},
+    {"source":"/api/reset","destination":"/api/index"},
+    {"source":"/api/view","destination":"/api/index"},
+    {"source":"/api/events","destination":"/api/index"}
+  ]
 }
