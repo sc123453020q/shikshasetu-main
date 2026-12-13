@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Foundational learning and accountable school support",
   "engines": {
-    "node": ">=22.14.0"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
