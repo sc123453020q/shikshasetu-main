@@ -189,6 +189,7 @@ function finish(db, user, id, p, missed) {
   need(cycle.status === 'scheduled', 'Only a scheduled intervention can be recorded.', 409);
   const assessment = lookup(db.assessments,cycle.assessmentId,'Assessment');
   const date = dateValue(p.date ?? localDate(), {pastOnly:true, after:assessment.date});
+  need(date >= cycle.scheduledDate, 'Session date cannot precede the scheduled date.',422);
   if (missed) {
     const reason = field(p.reason,'Missed session reason');
     Object.assign(cycle,{status:'missed',missedDate:date,reason,barrier:reason,barrierReview:true,recordedBy:user.id});

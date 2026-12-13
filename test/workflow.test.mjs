@@ -108,3 +108,13 @@ test('editable group and atomic competency-matched group scheduling', () => {
   assert.equal(schedule().count,2);
   assert.throws(schedule);
 });
+
+test('completion cannot be backdated before the scheduled intervention', () => {
+  const {db,teacher} = fixture();
+  const assessment = teacher('assess',diagnosis);
+  teacher('confirm',{assessmentId:assessment.id,confirmed:true});
+  const cycle = teacher('schedule',{assessmentId:assessment.id,learnerId:'l001',
+    activityId:'a01',scheduledDate:addSchoolDays(today,1)});
+  assert.throws(() => teacher('complete',{cycleId:cycle.id,evidence:'Recorded early.',date:today}), e => e.status === 422);
+  assert.equal(db.cycles.find(row => row.id === cycle.id).status,'scheduled');
+});

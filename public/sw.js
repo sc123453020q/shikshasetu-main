@@ -1,6 +1,6 @@
 /* Store only this deployment's public application shell. Private records use
    the teacher-scoped IndexedDB snapshot and its explicit expiry. */
-const CACHE = 'setu-shell-v1';
+const CACHE = 'setu-shell-v2';
 const SHELL = [
   '/', '/index.html', '/app.js', '/time-log.js', '/styles.css', '/client.js',
   '/classroom.js', '/classroom.css', '/operations.js', '/operations.css',

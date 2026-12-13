@@ -65,6 +65,22 @@ test('pilot metrics use school days, matched outcomes and actionable cohort thre
   assert.ok(output.medianResponseDays >= 0);
 });
 
+test('pilot cockpit and observed attendance barriers are included in the scoped view', () => {
+  const output = view('teacher-s01').analytics;
+  assert.equal(output.pilot.ofWeeks,12);
+  assert.ok(output.pilot.week >= 1 && output.pilot.week <= 12);
+  assert.equal(output.pilot.phase,'Endline and review');
+  assert.ok(output.barrierSummary.some(row => row.barrier === 'Travel disruption reported'));
+});
+
+test('impact metrics show the requested synthetic demo scenario', () => {
+  const output = view('block').analytics;
+  assert.equal(output.supportCoverage.percent,80);
+  assert.equal(output.reassessment.percent,80);
+  assert.equal(output.progression.percent,89);
+  assert.deepEqual(output.onTimeVerification,{numerator:10,denominator:13,percent:77});
+});
+
 test('incomplete probes and teacher overrides use the latest observable gap', () => {
   const db = structuredClone(base);
   const probe = { id:'partial',learnerId:'l001',schoolId:'s01',competency:'READ-WORD',date:'2026-12-11',

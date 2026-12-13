@@ -38,13 +38,14 @@ export function staffRoster() {
 
 export function makeSeed(now = new Date()) {
   const today = localDate(+now);
+  const pilotStartedDate = shiftDay(today, -77);
   const attendanceDates = [];
   for (let date = shiftDay(today, -1); attendanceDates.length < 5; date = shiftDay(date, -1)) {
     const weekday = new Date(date + 'T12:00:00Z').getUTCDay();
     if (weekday >= 1 && weekday <= 5) attendanceDates.push(date);
   }
   const db = {
-    synthetic: true, today, schools: [], learners: [], identities: [], assessments: [], cycles: [],
+    synthetic: true, today, pilotStartedDate, schools: [], learners: [], identities: [], assessments: [], cycles: [],
     requests: [], attendance: [], groups: [], users: staffRoster(), activities: structuredClone(activities),
     competencies: structuredClone(competencies), audit: []
   };
