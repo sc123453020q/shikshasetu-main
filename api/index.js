@@ -4,8 +4,6 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {api} from '../core/api.mjs';
 
-export const config = {runtime:'nodejs22.x'};
-
 const base = dirname(fileURLToPath(import.meta.url));
 const project = resolve(base,'..');
 const dbPath = process.env.SETU_DB || '/tmp/setu-vercel.sqlite';

@@ -3,11 +3,6 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
-  "functions": {
-    "api/**/*.js": {
-      "runtime": "nodejs22.x"
-    }
-  },
   "rewrites": [
     {"source":"/api/login","destination":"/api/index"},
     {"source":"/api/logout","destination":"/api/index"},
